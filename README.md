@@ -1,12 +1,10 @@
 # ok-ww Skill
 
-AI Agent 自动化 skill，用于通过 Claude Code / OpenClaw 控制 [ok-wuthering-waves](https://github.com/ok-oldking/ok-wuthering-waves) 游戏自动化工具。
+OpenClaw skill，用于控制 [ok-wuthering-waves](https://github.com/ok-oldking/ok-wuthering-waves) 游戏自动化工具。
 
 ## 前置条件
 
 - [ok-wuthering-waves](https://github.com/ok-oldking/ok-wuthering-waves) 已安装并可运行
-- Python 3.10+，已安装 `psutil`（`pip install psutil`）
-- Windows 系统（管理员权限）
 
 ## 安装
 
@@ -52,7 +50,7 @@ python .openclaw/workspace/skills/ok-ww/scripts/ww_bridge.py status
 
 ## 使用示例
 
-在 Claude Code 中直接说：
+OpenClaw内直接说：
 
 - "帮我刷日常"
 - "刷 10 次声骸，Boss 选 Lorelei"
