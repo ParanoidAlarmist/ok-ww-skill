@@ -2,7 +2,7 @@
 name: ok-ww
 description: "鸣潮(Wuthering Waves)游戏自动化 skill。支持刷日常、刷声骸、凝素领域、梦魇、肉鸽、模拟、无音区、诊断等任务。"
 user-invocable: true
-metadata: { "openclaw": { "emoji": "🎮", "os": ["win32"], "requires": { "bins": ["python"], "env": ["OKWW_DIR"] } } }
+metadata: { "openclaw": { "emoji": "🎮", "os": ["win32"], "requires": { "bins": ["python"] } } }
 ---
 
 # ok-ww: 鸣潮自动化控制
@@ -14,9 +14,11 @@ metadata: { "openclaw": { "emoji": "🎮", "os": ["win32"], "requires": { "bins"
 - **路径**: `{baseDir}/scripts/ww_bridge.py`
 - **调用方式**: `python {baseDir}/scripts/ww_bridge.py <subcommand> [args]`
 
-环境变量：
-- `OKWW_DIR`（**必需**）— ok-wuthering-waves 项目根目录
-- `OKWW_PYTHON`（可选）— Python 解释器路径（默认当前 python）
+配置文件 `{baseDir}/config.json`（从 `config.example.json` 复制）：
+- `okww_dir`（**必需**）— ok-wuthering-waves 项目根目录
+- `python`（**必需**）— Python 解释器路径（需包含 PySide6 等 ok-ww 依赖）
+
+也支持环境变量 `OKWW_DIR` / `OKWW_PYTHON` 作为备选。
 
 ## 任务映射表
 

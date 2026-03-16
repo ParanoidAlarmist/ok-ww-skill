@@ -14,10 +14,19 @@ OpenClaw skill，用于控制 [ok-wuthering-waves](https://github.com/ok-oldking
 git clone https://github.com/ParanoidAlarmist/ok-ww-skill.git .openclaw/workspace/skills/ok-ww
 ```
 
-2. 设置 `OKWW_DIR` 环境变量指向 ok-wuthering-waves 项目根目录：
+2. 复制配置模板并编辑：
 
 ```bash
-export OKWW_DIR=/path/to/ok-wuthering-waves
+cp .openclaw/workspace/skills/ok-ww/config.example.json .openclaw/workspace/skills/ok-ww/config.json
+```
+
+编辑 `config.json`，填入 ok-wuthering-waves 项目路径和 Python 解释器路径：
+
+```json
+{
+    "okww_dir": "C:\\path\\to\\ok-wuthering-waves",
+    "python": "C:\\path\\to\\python.exe"
+}
 ```
 
 3. 验证安装：
@@ -26,12 +35,16 @@ export OKWW_DIR=/path/to/ok-wuthering-waves
 python .openclaw/workspace/skills/ok-ww/scripts/ww_bridge.py status
 ```
 
-## 环境变量
+## 配置
 
-| 变量 | 必需 | 说明 | 默认值 |
-|------|------|------|--------|
-| `OKWW_DIR` | **是** | ok-wuthering-waves 项目根目录 | 无（必须手动设置） |
-| `OKWW_PYTHON` | 否 | Python 解释器路径 | 当前 `sys.executable` |
+配置文件为 `config.json`（从 `config.example.json` 复制）：
+
+| 字段 | 必需 | 说明 |
+|------|------|------|
+| `okww_dir` | **是** | ok-wuthering-waves 项目根目录 |
+| `python` | **是** | Python 解释器路径（ok-ww PYTHON环境路径） |
+
+也支持环境变量 `OKWW_DIR` / `OKWW_PYTHON` 作为备选（config.json 优先）。
 
 ## 支持的任务
 

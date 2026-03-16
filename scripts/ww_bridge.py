@@ -26,23 +26,57 @@ except ImportError:
     print(json.dumps({"error": "psutil not installed. Run: pip install psutil"}))
     sys.exit(1)
 
-# ─── 常量 ────────────────────────────────────────────────────────────────────
+# ─── 配置加载 ──────────────────────────────────────────────────────────────────
 
-_okww_dir_env = os.environ.get('OKWW_DIR')
-if not _okww_dir_env:
-    print(json.dumps({
-        "error": "OKWW_DIR environment variable is not set",
-        "hint": "Set OKWW_DIR to the ok-wuthering-waves project root directory"
-    }))
-    sys.exit(1)
-OKWW_DIR = Path(_okww_dir_env)
-if not (OKWW_DIR / 'main.py').exists():
-    print(json.dumps({
-        "error": f"ok-wuthering-waves not found at: {OKWW_DIR}",
-        "hint": "Ensure OKWW_DIR points to a valid ok-wuthering-waves project (should contain main.py)"
-    }))
-    sys.exit(1)
-PYTHON = os.environ.get('OKWW_PYTHON', sys.executable)
+SKILL_DIR = Path(__file__).resolve().parent.parent  # skill/
+CONFIG_FILE = SKILL_DIR / 'config.json'
+CONFIG_EXAMPLE = SKILL_DIR / 'config.example.json'
+
+
+def _load_config():
+    """从 config.json 或环境变量加载配置，返回 (okww_dir, python)."""
+    config = {}
+    if CONFIG_FILE.exists():
+        try:
+            with open(CONFIG_FILE, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            print(json.dumps({
+                "error": f"Failed to parse {CONFIG_FILE}: {e}",
+                "hint": f"Check JSON syntax in {CONFIG_FILE}"
+            }))
+            sys.exit(1)
+
+    # okww_dir: config.json > env > error
+    okww_dir_str = config.get('okww_dir') or os.environ.get('OKWW_DIR')
+    if not okww_dir_str:
+        print(json.dumps({
+            "error": "ok-ww project directory not configured",
+            "hint": f"Copy {CONFIG_EXAMPLE} to {CONFIG_FILE} and fill in your paths"
+        }))
+        sys.exit(1)
+
+    okww_dir = Path(okww_dir_str)
+    if not (okww_dir / 'main.py').exists():
+        print(json.dumps({
+            "error": f"ok-wuthering-waves not found at: {okww_dir}",
+            "hint": "Ensure okww_dir points to a valid ok-wuthering-waves project (should contain main.py)"
+        }))
+        sys.exit(1)
+
+    # python: config.json > env > error（不再回退 sys.executable）
+    python_path = config.get('python') or os.environ.get('OKWW_PYTHON')
+    if not python_path:
+        print(json.dumps({
+            "error": "Python interpreter path not configured",
+            "hint": f"Set 'python' in {CONFIG_FILE} to the interpreter with ok-ww dependencies (PySide6, etc.)"
+        }))
+        sys.exit(1)
+
+    return okww_dir, python_path
+
+
+OKWW_DIR, PYTHON = _load_config()
 CONFIGS_DIR = OKWW_DIR / 'configs'
 LOGS_DIR = OKWW_DIR / 'logs'
 LOG_FILE = LOGS_DIR / 'ok-script.log'
